@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Aliza — Open Slowly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top left, #ffd6e0, #fff1d6 45%, #e2d1f9 85%, #d0e8ff);
+      color: #2b1e24;
+      padding: 14px;
+      overflow-x: hidden;
+    }
+
+    /* Top Audio Bar */
+    .top-bar {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .back-btn, .music-btn {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      cursor: pointer;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+    .music-btn { background: #c2185b; color: white; }
+    .back-btn:hover, .music-btn:hover { transform: scale(1.06); }
+    .music-hint {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14px;
+      background: rgba(255,255,255,0.75);
+      padding: 6px 12px;
+      border-radius: 20px;
+      color: #4a3540;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 250, 247, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 26px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(120, 60, 90, 0.14);
+      border: 1px solid rgba(255,255,255,0.94);
+      animation: fadeUp 0.45s ease;
+    }
+    .tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 82px;
+      height: 22px;
+      background: rgba(244, 143, 177, 0.65);
+      border-radius: 4px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: #a64d79;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 7vw, 31px);
+      line-height: 1.2;
+      color: #24171d;
+      margin-bottom: 14px;
+    }
+    .subtext {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(17px, 4.6vw, 19px);
+      line-height: 1.45;
+      color: #4b3942;
+      margin: 12px 0 18px;
+    }
+
+    /* Starting Teddy Box */
+    .peeking-box {
+      width: 185px;
+      height: 185px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #f5f5f5;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      position: relative;
+    }
+    .peeking-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Media Box */
+    .media-box {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(135deg, #c2185b, #880e4f);
+      box-shadow: 0 8px 20px rgba(194, 24, 91, 0.3);
+      transition: transform 0.18s;
+      margin: 5px 4px;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: scale(0.96); }
+    .btn-blue {
+      background: linear-gradient(135deg, #2979ff, #1565c0);
+      box-shadow: 0 8px 20px rgba(41, 121, 255, 0.28);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Punch Circle */
+    .punch-circle {
+      width: 155px;
+      height: 155px;
+      margin: 10px auto;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #ffe082;
+      box-shadow: 0 10px 25px rgba(255, 193, 7, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.08s;
+    }
+    .punch-circle:active { transform: scale(0.9); }
+    .punch-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 8px;
+    }
+    .ouch-tag {
+      position: absolute;
+      top: 8px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: #c62828;
+      font-size: 17px;
+      text-shadow: 0 1px 4px rgba(255,255,255,0.95);
+    }
+    .counter-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #c2185b;
+      margin-top: 6px;
+    }
+
+    /* Pinky Promise */
+    .pinky-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px 0;
+      cursor: pointer;
+      user-select: none;
+      font-size: 46px;
+      transition: transform 0.25s;
+    }
+    .pinky-tap-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #7b5e6b;
+    }
+    .pinky-locked { transform: scale(1.12); }
+
+    /* Promise Jar */
+    .jar-card {
+      min-height: 105px;
+      background: linear-gradient(135deg, #ffe082, #ffd54f);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 21px;
+      font-weight: 600;
+      color: #4e342e;
+      box-shadow: 0 8px 20px rgba(255, 193, 7, 0.25);
+      margin: 12px 0;
+    }
+
+    /* Memories Scroll (Step 6 - Natural Frames) */
+    .memories-wrap {
+      max-height: 48dvh;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin: 10px 0 16px;
+    }
+    .polaroid {
+      background: #fff;
+      padding: 10px 10px 14px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      margin-bottom: 14px;
+    }
+    .polaroid img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+    .polaroid p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      margin-top: 8px;
+      color: #4a3540;
+    }
+
+    /* Letter Box (Step 7 - Letter Only) */
+    .letter-box {
+      text-align: left;
+      background: #fff;
+      padding: 18px;
+      border-radius: 18px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.5;
+      color: #2f2027;
+      min-height: 230px;
+      max-height: 50dvh;
+      overflow-y: auto;
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.04);
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #6d5460;
+    }
+    .hidden { display: none; }
+
+    @media (max-width: 420px) {
+      .card { padding: 24px 16px 20px; border-radius: 22px; }
+      .peeking-box, .media-box { width: 165px; height: 165px; }
+      .btn { padding: 12px 22px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Controls -->
+  <div class="top-bar">
+    <button class="back-btn" id="backBtn" onclick="prevStep()">‹</button>
+    <div class="music-hint">🎵 Turn on for better experience</div>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🔇</button>
+  </div>
+
+  <!-- Optional Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card" id="cardContainer">
+    <div class="tape"></div>
+
+    <!-- STEP 1: INTRO WITH PEEKING TEDDY VIDEO -->
+    <div class="step" id="step-1">
+      <div class="eyebrow">Hey, <span class="her-name"></span>... it's me.</div>
+      <h1>Open this slowly?</h1>
+      <div class="peeking-box">
+        <video autoplay loop muted playsinline>
+          <source src="peek-teddy.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="subtext">I built a tiny corner of the internet so you could hear me out.</p>
+      <button class="btn" onclick="nextStep()">Okay, I'm listening</button>
+    </div>
+
+    <!-- STEP 2: APOLOGY WITH WHITE CAT -->
+    <div class="step hidden" id="step-2">
+      <div class="eyebrow">Okay. Here it is.</div>
+      <h1>I messed up.</h1>
+      <div class="media-box">
+        <img src="cat.jpeg" onerror="this.src='cat.jpg'" alt="Sad White Cat">
+      </div>
+      <p class="subtext">
+        No clever phrasing. No soft edges.<br>
+        I was careless with someone I love.<br>
+        I keep rewinding it. I'd take it back if I could.
+      </p>
+      <button class="btn" onclick="nextStep()">There's more</button>
+    </div>
+
+    <!-- STEP 3: HIT RESET WITH PUNCH GRAPHIC -->
+    <div class="step hidden" id="step-3">
+      <div class="eyebrow">If it still stings...</div>
+      <h1>Here, hit reset</h1>
+      <p class="subtext" style="margin: 4px 0 10px;">Tap as many times as you need to.</p>
+      <div class="punch-circle" onclick="hitPunch()">
+        <div class="ouch-tag" id="ouchTag"></div>
+        <img src="punch.jpeg" onerror="this.src='punch.jpg'" alt="Punch Reset">
+      </div>
+      <div class="counter-text" id="punchCount">×0</div>
+      <p class="subtext" style="margin: 10px 0 16px;">Let it out. I've earned every one.</p>
+      <button class="btn" onclick="nextStep()">Okay, I feel lighter</button>
+    </div>
+
+    <!-- STEP 4: PINKY PROMISE -->
+    <div class="step hidden" id="step-4">
+      <div class="eyebrow">A tiny vow...</div>
+      <h1>Pinky on it</h1>
+      <p class="subtext" style="margin-bottom: 8px;">Tap the pinkies to lock the promise in.</p>
+      <div class="pinky-row" id="pinkyBox" onclick="lockPinky()">
+        <span>🤙</span>
+        <span class="pinky-tap-label" id="pinkyTapText">tap</span>
+        <span>🤙</span>
+      </div>
+      <p class="subtext" id="pinkyStatus" style="font-size: 16px; margin-top: 6px;">↳ Press to seal it. No exceptions after this.</p>
+      <button class="btn" id="pinkyNextBtn" disabled onclick="nextStep()">Seal it first</button>
+    </div>
+
+    <!-- STEP 5: PROMISE JAR -->
+    <div class="step hidden" id="step-5">
+      <div class="eyebrow">Reach into the jar...</div>
+      <h1>Pull a promise</h1>
+      <div class="jar-card" id="promiseDisplay">Tap below to draw one.</div>
+      <p class="subtext" style="margin: 10px 0 14px;">And I mean every single one.</p>
+      <div>
+        <button class="btn btn-blue" id="drawBtn" onclick="drawPromise()">Draw a promise</button>
+        <button class="btn" id="keepBtn" disabled onclick="nextStep()">Keep it</button>
+      </div>
+    </div>
+
+    <!-- STEP 6: MEMORIES (3 PHOTOS IN NATURAL FRAME BEFORE LETTER) -->
+    <div class="step hidden" id="step-6">
+      <div class="eyebrow">Before anything else...</div>
+      <h1>Look what we have</h1>
+      <div class="memories-wrap" id="memoriesList"></div>
+      <p class="subtext" style="margin: 6px 0 12px;">This list is way too good to lose.</p>
+      <button class="btn" onclick="nextStep()">I remember all of it</button>
+    </div>
+
+    <!-- STEP 7: TYPEWRITER LETTER -->
+    <div class="step hidden" id="step-7">
+      <div class="eyebrow">A little letter...</div>
+      <h1>Sorry, with love</h1>
+      <div class="letter-box" id="letterText"></div>
+      <button class="btn" id="letterBtn" disabled onclick="nextStep()">Writing...</button>
+    </div>
+
+    <!-- STEP 8: FINAL -->
+    <div class="step hidden" id="step-8">
+      <div class="eyebrow">Thank you for staying...</div>
+      <h1>Still us.</h1>
+      <div class="media-box">
+        <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Bear Hug">
+      </div>
+      <p class="subtext">I'll keep showing up.<br>In every quiet, ordinary way.</p>
+      <button class="btn btn-blue" onclick="restartAll()">Read it again</button>
+    </div>
+  </div>
+
+  <div class="footer-note">Written slowly, meant fully</div>
+
+  <script>
+    const CONFIG = {
+      girlName: "Aliza",
+      boyName: "Monish",
+      promises: [
+        "I'll be softer with your soft parts.",
+        "I'll say sorry sooner, not louder.",
+        "I'll listen to understand, not just to reply.",
+        "I'll never let a bad day make you feel unloved.",
+        "I'll always choose us, even on hard days."
+      ],
+      memories: [
+        {
+          img: "photo1.jpeg",
+          fallback: "photo1.jpg",
+          caption: "— The late-night promises"
+        },
+        {
+          img: "photo2.jpeg",
+          fallback: "photo2.jpg",
+          caption: "— The way you look at me"
+        },
+        {
+          img: "photo3.jpeg",
+          fallback: "photo3.jpg",
+          caption: "— Every little moment with you"
+        }
+      ]
+    };
+
+    const FULL_LETTER = `Dear ${CONFIG.girlName},
+
+I'm sorry. Truly. Not the quick kind — the kind that sits in my chest at 2am.
+
+I know I hurt you, and I won't dress it up. You deserved softer hands and a steadier me.
+
+I'm learning. Slowly, honestly. And I'm not going anywhere.
+
+— Yours, always, ${CONFIG.boyName}`;
+
+    let currentStep = 1;
+    const totalSteps = 8;
+    let punches = 0;
+    let pinkySealed = false;
+    let promiseIndex = -1;
+    let typingStarted = false;
+
+    document.querySelectorAll('.her-name').forEach(el => el.textContent = CONFIG.girlName);
+
+    const memContainer = document.getElementById('memoriesList');
+    CONFIG.memories.forEach(m => {
+      memContainer.innerHTML += `
+        <div class="polaroid">
+          <img src="${m.img}" onerror="this.src='${m.fallback || m.img}'" alt="Memory">
+          <p>${m.caption}</p>
+        </div>
+      `;
+    });
+
+    function showStep(step) {
+      document.querySelectorAll('.step').forEach(s => s.classList.add('hidden'));
+      const active = document.getElementById(`step-${step}`);
+      active.classList.remove('hidden');
+
+      const card = document.getElementById('cardContainer');
+      card.style.animation = 'none';
+      card.offsetHeight;
+      card.style.animation = 'fadeUp 0.45s ease';
+
+      document.getElementById('backBtn').style.visibility = step === 1 ? 'hidden' : 'visible';
+
+      if (step === 7 && !typingStarted) {
+        startTypewriter();
+      }
+    }
+
+    function nextStep() {
+      if (currentStep < totalSteps) {
+        currentStep++;
+        showStep(currentStep);
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        showStep(currentStep);
+      }
+    }
+
+    function hitPunch() {
+      punches++;
+      document.getElementById('punchCount').textContent = `×${punches}`;
+      const ouch = document.getElementById('ouchTag');
+      ouch.textContent = "Ouch!";
+      setTimeout(() => { ouch.textContent = ""; }, 400);
+    }
+
+    function lockPinky() {
+      if (!pinkySealed) {
+        pinkySealed = true;
+        const box = document.getElementById('pinkyBox');
+        box.innerHTML = `<span style="font-size: 56px;">🤝</span>`;
+        box.classList.add('pinky-locked');
+        document.getElementById('pinkyStatus').textContent = "↳ Locked. Binding from this moment onwards.";
+        const btn = document.getElementById('pinkyNextBtn');
+        btn.disabled = false;
+        btn.textContent = "Locked — keep going";
+      }
+    }
+
+    function drawPromise() {
+      promiseIndex = (promiseIndex + 1) % CONFIG.promises.length;
+      document.getElementById('promiseDisplay').textContent = `"${CONFIG.promises[promiseIndex]}"`;
+      document.getElementById('drawBtn').textContent = "Draw another";
+      document.getElementById('keepBtn').disabled = false;
+    }
+
+    function startTypewriter() {
+      typingStarted = true;
+      const box = document.getElementById('letterText');
+      const btn = document.getElementById('letterBtn');
+      box.textContent = "";
+      let i = 0;
+      const timer = setInterval(() => {
+        box.textContent += FULL_LETTER.charAt(i);
+        i++;
+        if (i >= FULL_LETTER.length) {
+          clearInterval(timer);
+          btn.disabled = false;
+          btn.textContent = "Are we Still Good?";
+        }
+      }, 35);
+    }
+
+    function restartAll() {
+      currentStep = 1;
+      punches = 0;
+      pinkySealed = false;
+      typingStarted = false;
+      document.getElementById('punchCount').textContent = "×0";
+      const box = document.getElementById('pinkyBox');
+      box.classList.remove('pinky-locked');
+      box.innerHTML = `<span>🤙</span><span class="pinky-tap-label" id="pinkyTapText">tap</span><span>🤙</span>`;
+      document.getElementById('pinkyStatus').textContent = "↳ Press to seal it. No exceptions after this.";
+      document.getElementById('pinkyNextBtn').disabled = true;
+      document.getElementById('pinkyNextBtn').textContent = "Seal it first";
+      document.getElementById('letterBtn').disabled = true;
+      document.getElementById('letterBtn').textContent = "Writing...";
+      showStep(1);
+    }
+
+    function toggleMusic() {
+      const audio = document.getElementById('bgMusic');
+      const btn = document.getElementById('musicBtn');
+      if (audio.paused) {
+        audio.play();
+        btn.textContent = "🔊";
+      } else {
+        audio.pause();
+        btn.textContent = "🔇";
+      }
+    }
+
+    showStep(1);
+  </script>
+</body>
+</html>
